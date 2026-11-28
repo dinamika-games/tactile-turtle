@@ -62,6 +62,8 @@
     "ui.scanning": "Scansione",
     "ui.come_closer": "Avvicinatevi un po’",
     "ui.show_all": "Mostrate tutta la piastra",
+    "ui.corners_missing": "Codici d'angolo mancanti: {count}",
+    "ui.hold_still": "State fermi",
     "ui.hold_up": "Mettete le tessere, poi tenete la piastra davanti alla videocamera.",
     "ui.well_done": "Bravi!",
     "ui.not_quite": "Non ancora: riprovate",

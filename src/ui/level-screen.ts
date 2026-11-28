@@ -11,6 +11,7 @@ import { dayGoals, goalSentence, levelTargets, play, type Level, type RunWords }
 import { renderRunAnimation } from "../render/animation.ts";
 import { renderBoard } from "../render/board.ts";
 import { scanningOverlay } from "../render/screens.ts";
+import { anchorsOf } from "../scan/plate.ts";
 import type { Skin } from "../render/skin.ts";
 import type { RunError } from "../world/run.ts";
 import { dayWorld } from "../world/world.ts";
@@ -129,13 +130,37 @@ export async function openLevel(level: Level, context: LevelContext): Promise<vo
       showResting(resting);
       return;
     }
-    const partial = state.merged !== null && !state.merged.complete && state.merged.coverage > 0;
+    // Until the plate is complete: how many corner codes are still missing,
+    // and which ones (in red on a little plate in the ring); then: hold still.
+    const merged = state.merged;
+    const missing = merged !== null && !merged.complete ? merged.missingAnchors.length : 0;
+    const label =
+      merged === null
+        ? t("ui.scanning")
+        : merged.complete
+          ? t("ui.hold_still")
+          : missing > 0
+            ? t("ui.corners_missing", { count: missing })
+            : t("ui.show_all");
     showResting(
       scanningOverlay(resting, {
         progress: state.progress,
-        label: t("ui.scanning"),
+        label,
         spanner: skin.href("spanner"),
-        hint: small ? t("ui.come_closer") : partial ? t("ui.show_all") : undefined,
+        plate:
+          merged !== null && missing > 0
+            ? {
+                width: merged.plate.width,
+                height: merged.plate.height,
+                anchors: anchorsOf(merged.plate).map((anchor) => ({
+                  x: anchor.x,
+                  y: anchor.y,
+                  size: merged.plate.anchor_size,
+                  missing: merged.missingAnchors.some((other) => other.id === anchor.id),
+                })),
+              }
+            : undefined,
+        hint: small ? t("ui.come_closer") : undefined,
       }),
     );
     if (state.accepted && state.merged !== null) {

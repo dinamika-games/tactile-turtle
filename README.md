@@ -39,7 +39,7 @@ The tiles are recognised by their markers, not their words, so kits in different
 flowchart LR
     A["The task<br/>(the level on the screen)"] --> B["Programming<br/>tiles on the plate,<br/>the level on the screen"]
     B --> C["Holding up<br/>the plate to the webcam"]
-    C --> D["Scanning<br/>spanner + ring"]
+    C --> D["Scanning<br/>ring + missing corner codes"]
     D --> E["Markers<br/>js-aruco2 in a worker"]
     E --> F["Plate<br/>anchors → plate mm,<br/>tiles → slots"]
     F --> G["Merging<br/>frames slot by slot,<br/>stitching parts"]
@@ -52,9 +52,9 @@ flowchart LR
     J -->|bump / not quite| B
 ```
 
-| While the children program | When they hold the plate up | When it is too small |
-|---|---|---|
-| ![the level](docs/screens/programming.svg) | ![scanning](docs/screens/scanning.svg) | ![closer](docs/screens/scanning-closer.svg) |
+| While the children program | When they hold the plate up | When corner codes are missing | When it is too small |
+|---|---|---|---|
+| ![the level](docs/screens/programming.svg) | ![scanning](docs/screens/scanning.svg) | ![corner codes missing](docs/screens/scanning-missing.svg) | ![closer](docs/screens/scanning-closer.svg) |
 
 ## A program running
 

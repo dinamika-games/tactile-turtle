@@ -10,7 +10,8 @@ import { tokenizeText } from "../../src/lang/tokens.ts";
 import { renderRunAnimation, type AnimationFrame } from "../../src/render/animation.ts";
 import { skinFrom } from "../../src/render/skin.ts";
 import { renderBoard } from "../../src/render/board.ts";
-import { scanningOverlay } from "../../src/render/screens.ts";
+import { scanningOverlay, type PlateSketch } from "../../src/render/screens.ts";
+import { PLATES, anchorsOf } from "../../src/scan/plate.ts";
 import { run } from "../../src/world/run.ts";
 import { cloneWorld, parseMap } from "../../src/world/world.ts";
 
@@ -38,13 +39,28 @@ function write(path: string, content: string): void {
 // while the plate is read, the ring is over the dimmed level.
 const level45 = levelsData.levels.find((candidate) => candidate.id === 45) as unknown as { name: string; days: { map: string[] }[] };
 const board = renderBoard(parseMap(level45.days[0].map), { caption: `Level 45: ${level45.name}\nPut every box on its colour.`, skin });
-function overBoard(progress: number, hint?: string): string {
-  return scanningOverlay(board, { progress, label: "Scanning", hint, spanner: skin.href("spanner") });
+function overBoard(progress: number, hint?: string, label = "Scanning", plate?: PlateSketch): string {
+  return scanningOverlay(board, { progress, label, hint, spanner: skin.href("spanner"), plate });
 }
+
+// The plate held up with its bottom right corner out of the picture: the
+// corner codes still missing are red in the ring.
+const plate = PLATES[0];
+const sketch: PlateSketch = {
+  width: plate.width,
+  height: plate.height,
+  anchors: anchorsOf(plate).map((anchor) => ({
+    x: anchor.x,
+    y: anchor.y,
+    size: plate.anchor_size,
+    missing: anchor.side === "right" && anchor.row >= plate.rows - 2,
+  })),
+};
 
 write("screens/programming.svg", board);
 write("screens/scanning.svg", overBoard(0.62));
 write("screens/scanning-closer.svg", overBoard(0.2, "Come a little closer"));
+write("screens/scanning-missing.svg", overBoard(0.35, undefined, "Corner codes missing: 2", sketch));
 
 /** An animated run of a level's solution on its first day. */
 function animation(levelId: number): string {

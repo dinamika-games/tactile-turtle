@@ -62,6 +62,8 @@
     "ui.scanning": "Escaneando",
     "ui.come_closer": "Cheguem um pouco mais perto",
     "ui.show_all": "Mostrem a placa inteira",
+    "ui.corners_missing": "Códigos de canto em falta: {count}",
+    "ui.hold_still": "Fiquem parados",
     "ui.hold_up": "Coloquem as peças e depois segurem a placa diante da câmera.",
     "ui.well_done": "Muito bem!",
     "ui.not_quite": "Ainda não: tentem de novo",

@@ -62,6 +62,8 @@
     "ui.scanning": "Analyse",
     "ui.come_closer": "Approchez-vous un peu",
     "ui.show_all": "Montrez toute la plaque",
+    "ui.corners_missing": "Codes de coin manquants : {count}",
+    "ui.hold_still": "Ne bougez plus",
     "ui.hold_up": "Placez les tuiles, puis tenez la plaque devant la caméra.",
     "ui.well_done": "Bravo !",
     "ui.not_quite": "Pas tout à fait : réessayez",

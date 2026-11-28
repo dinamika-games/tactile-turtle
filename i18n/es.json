@@ -62,6 +62,8 @@
     "ui.scanning": "Escaneando",
     "ui.come_closer": "Acercaos un poco",
     "ui.show_all": "Mostrad toda la placa",
+    "ui.corners_missing": "Faltan códigos de esquina: {count}",
+    "ui.hold_still": "No os mováis",
     "ui.hold_up": "Colocad las fichas y luego sostened la placa ante la cámara.",
     "ui.well_done": "¡Muy bien!",
     "ui.not_quite": "Todavía no: intentadlo otra vez",

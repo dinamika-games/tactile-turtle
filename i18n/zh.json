@@ -62,6 +62,8 @@
     "ui.scanning": "扫描中",
     "ui.come_closer": "再靠近一点",
     "ui.show_all": "请展示整块板",
+    "ui.corners_missing": "缺少的角码：{count}",
+    "ui.hold_still": "请保持不动",
     "ui.hold_up": "摆好卡片，然后把板举到摄像头前。",
     "ui.well_done": "做得好！",
     "ui.not_quite": "还差一点：再试一次",

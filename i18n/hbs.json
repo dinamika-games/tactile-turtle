@@ -62,6 +62,8 @@
     "ui.scanning": "Skeniranje",
     "ui.come_closer": "Priđite malo bliže",
     "ui.show_all": "Pokažite cijelu ploču",
+    "ui.corners_missing": "Nedostaju kutni kodovi: {count}",
+    "ui.hold_still": "Držite mirno",
     "ui.hold_up": "Poredajte pločice, pa podignite ploču pred kameru.",
     "ui.well_done": "Bravo!",
     "ui.not_quite": "Još ne: pokušajte ponovo",

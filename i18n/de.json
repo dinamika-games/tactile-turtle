@@ -62,6 +62,8 @@
     "ui.scanning": "Scannen",
     "ui.come_closer": "Kommt etwas näher",
     "ui.show_all": "Zeigt die ganze Platte",
+    "ui.corners_missing": "Fehlende Eckcodes: {count}",
+    "ui.hold_still": "Haltet still",
     "ui.hold_up": "Legt die Kacheln, dann haltet die Platte vor die Kamera.",
     "ui.well_done": "Gut gemacht!",
     "ui.not_quite": "Noch nicht ganz: versucht es nochmal",
