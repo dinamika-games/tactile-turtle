@@ -4082,34 +4082,42 @@
       "name": "Deeper and deeper",
       "plate": "a4",
       "solution": [
-        "DEFINE ★ IF FRONT = FREE FORWARD ★ FORWARD ELSE PICK_UP RIGHT RIGHT END END",
+        "DEFINE ★",
+        "  IF FRONT = HATCHLING PICK_UP RIGHT RIGHT",
+        "  ELSE IF FRONT = FREE FORWARD ★ FORWARD",
+        "  ELSE LEFT IF FRONT = ROCK RIGHT RIGHT ★ LEFT ELSE ★ RIGHT END",
+        "  END END",
+        "END",
         "★ DROP"
       ],
       "days": [
         {
           "map": [
+            "#########",
+            "###....h#",
+            "###.#####",
+            "#~>.#####",
+            "#########"
+          ]
+        },
+        {
+          "map": [
             "##########",
-            "#~~~~~~~~#",
-            "#~>....h##",
-            "#~~~~~~~~#",
+            "#~>..#####",
+            "####.#####",
+            "####...###",
+            "######.###",
+            "###h...###",
             "##########"
           ]
         },
         {
           "map": [
             "##########",
-            "#~~~~~~~~#",
-            "#~>..h####",
-            "#~~~~~~~~#",
-            "##########"
-          ]
-        },
-        {
-          "map": [
-            "##########",
-            "#~~~~~~~~#",
-            "#~>.....h#",
-            "#~~~~~~~~#",
+            "#h#......#",
+            "#.#.####.#",
+            "#.#.#~>..#",
+            "#...######",
             "##########"
           ]
         }

@@ -273,7 +273,7 @@ Every level has a reference solution, its maps (one per day) and its goals; `tes
 71 The triangle · 72 The spiral · 73 The third stone · 74 Countdown · 75 The lava field · 76 Every second · 77 The table · 78 Up to the tide · 79 The pyramid · 80 The crater path
 
 ### World 9: The Sunken Ship (procedures)
-81 Turn around · 82 A square · 83 Two helpers · 84 A helper's helper · 85 A parameter (`DEFINE ★ a`, `★ 4`) · 86 The decks · 87 The spiral stair (recursion with a parameter: `★ a − 1`) · 88 Deeper and deeper (recursion to the wall and back) · 89 The cabins · 90 The ship's hold
+81 Turn around · 82 A square · 83 Two helpers · 84 A helper's helper · 85 A parameter (`DEFINE ★ a`, `★ 4`) · 86 The decks · 87 The spiral stair (recursion with a parameter: `★ a − 1`) · 88 Deeper and deeper (recursion along a winding path and back: each call undoes its own step or turn) · 89 The cabins · 90 The ship's hold
 
 ### World 10: The Great Crossing (algorithms, olympiad tasks)
 91 Hand on the wall (right-hand rule) · 92 Follow the line (`COLOUR`) · 93 The snake (scanning a field) · 94 Bar chart (count red and blue, ignore green, report) · 95 The sorting yard (three colours to three zones) · 96 Five mazes · 97 The rescue (find the hatchlings, bring them home) · 98 Currents and beams · 99 The storm · 100 Home
