@@ -75,6 +75,7 @@
     "goal.reach_colour": "Çizgiyi {colour} kareye kadar izleyin.",
     "goal.sorted": "Her kutuyu kendi renginin üstüne koyun.",
     "goal.home": "Yavruları denize götürün.",
+    "goal.home_one": "Yavruyu denize götürün.",
     "goal.lamps": "Bütün lambaları yakın.",
     "goal.painted": "Kesik çizgili çerçevelerdeki kareleri boyayın.",
     "world.1": "Yuva Plajı",

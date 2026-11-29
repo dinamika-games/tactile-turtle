@@ -75,6 +75,7 @@
     "goal.reach_colour": "Suivez la ligne jusqu’à la case {colour}.",
     "goal.sorted": "Posez chaque caisse sur sa couleur.",
     "goal.home": "Amenez les bébés tortues à la mer.",
+    "goal.home_one": "Amenez le bébé tortue à la mer.",
     "goal.lamps": "Allumez toutes les lampes.",
     "goal.painted": "Peignez les cases dans les cadres en pointillés.",
     "world.1": "La plage des nids",

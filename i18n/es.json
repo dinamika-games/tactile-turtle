@@ -75,6 +75,7 @@
     "goal.reach_colour": "Seguid la línea hasta la casilla {colour}.",
     "goal.sorted": "Poned cada caja sobre su color.",
     "goal.home": "Llevad las crías al mar.",
+    "goal.home_one": "Llevad la cría al mar.",
     "goal.lamps": "Encended todas las lámparas.",
     "goal.painted": "Pintad las casillas de los marcos punteados.",
     "world.1": "La playa de los nidos",

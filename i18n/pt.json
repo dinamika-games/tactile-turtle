@@ -75,6 +75,7 @@
     "goal.reach_colour": "Sigam a linha até a casa {colour}.",
     "goal.sorted": "Coloquem cada caixa sobre a sua cor.",
     "goal.home": "Levem os filhotes até o mar.",
+    "goal.home_one": "Levem o filhote até o mar.",
     "goal.lamps": "Acendam todas as lâmpadas.",
     "goal.painted": "Pintem as casas nas molduras tracejadas.",
     "world.1": "A praia dos ninhos",

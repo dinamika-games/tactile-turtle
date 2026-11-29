@@ -75,6 +75,7 @@
     "goal.reach_colour": "Follow the line to the {colour} cell.",
     "goal.sorted": "Put every box on its colour.",
     "goal.home": "Bring the hatchlings to the sea.",
+    "goal.home_one": "Bring the hatchling to the sea.",
     "goal.lamps": "Switch on every lamp.",
     "goal.painted": "Paint the cells in the dashed frames.",
     "world.1": "The Nest Beach",
