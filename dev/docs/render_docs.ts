@@ -19,12 +19,15 @@ const DOCS = new URL("../../docs/", import.meta.url);
 
 // The sprites, embedded (an SVG shown as an <img> cannot load other files):
 // the small WebP copies of dev/sprites/import_sprites.py.
-const SMALL = new URL("../../assets/sprites/small/", import.meta.url);
+// (The sprites of the game and those of the scenery.)
+const SMALL = [new URL("../../assets/sprites/small/", import.meta.url), new URL("../../assets/scenery/", import.meta.url)];
 const skin = skinFrom(
   Object.fromEntries(
-    readdirSync(SMALL)
-      .filter((name) => name.endsWith(".webp"))
-      .map((name) => [name.replace(/\.webp$/, ""), `data:image/webp;base64,${readFileSync(new URL(name, SMALL)).toString("base64")}`]),
+    SMALL.flatMap((dir) =>
+      readdirSync(dir)
+        .filter((name) => name.endsWith(".webp"))
+        .map((name) => [name.replace(/\.webp$/, ""), `data:image/webp;base64,${readFileSync(new URL(name, dir)).toString("base64")}`]),
+    ),
   ),
 );
 

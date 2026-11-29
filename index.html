@@ -13,6 +13,9 @@
       /* Every picture is fitted to the screen (src/ui/stage.ts), with room at the bottom. */
       #stage { position: fixed; inset: 0; padding: 2vh 2vw 7vh; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
       #stage svg { display: block; height: auto; }
+      /* The landscape under the board, drawn with WebGL (src/ui/terrain-gl.ts); then the SVG ground is hidden. */
+      #terrain { position: fixed; display: none; pointer-events: none; }
+      body.gl-terrain [data-terrain-fallback], body.gl-terrain [data-fish] { display: none; }
       .pair { display: flex; gap: 2vw; align-items: center; justify-content: center; }
       @media (orientation: portrait) { .pair { flex-direction: column; gap: 2vh; } }
 
@@ -93,6 +96,7 @@
     </style>
   </head>
   <body>
+    <canvas id="terrain"></canvas>
     <div id="stage"></div>
     <div id="overlay"></div>
     <div id="narration"></div>
