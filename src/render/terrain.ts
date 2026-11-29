@@ -357,6 +357,12 @@ export function flower(x: number, y: number, r: number, colour: string): string 
 
 /** A palm seen from above: fronds around a crown of coconuts, swaying; its shadow sways too. */
 export function drawPalm(seed: number, scale = 1): string {
+  const { shadow, palm } = palmParts(seed, scale);
+  return shadow + palm;
+}
+
+/** The palm's shadow and the palm itself (its trunk and swaying crown), apart. */
+function palmParts(seed: number, scale: number): { shadow: string; palm: string } {
   const fronds = 7 + Math.floor(rand(seed, 0, 1) * 3);
   const length = 31 * scale;
   const frond = (a: number, len: number, fill: string, k: number) => {
@@ -403,11 +409,10 @@ export function drawPalm(seed: number, scale = 1): string {
   const phase = rand(seed, 0, 6);
   const turn = rand(seed, 0, 7) * 360;
   const shadow = `<g transform="translate(9 12)" opacity="0.28" filter="url(#soft)"><g>${sway(3 * scale, seconds, phase)}<g transform="rotate(${f1(turn)})">${all.join("").replace(/fill="#[0-9a-f]+"/g, 'fill="#14300c"').replace(/stroke="#[0-9a-f]+"/g, 'stroke="#14300c"')}</g></g></g>`;
-  return (
-    shadow +
+  const palm =
     `<circle r="${f1(4 * scale)}" fill="#5c4322"/>` +
-    `<g>${sway(3 * scale, seconds, phase)}<g transform="rotate(${f1(turn)})">${all.join("")}</g>${crown}</g>`
-  );
+    `<g>${sway(3 * scale, seconds, phase)}<g transform="rotate(${f1(turn)})">${all.join("")}</g>${crown}</g>`;
+  return { shadow, palm };
 }
 
 /** Boulders: faceted stones (polygons, lit from the top left), with moss. */
@@ -927,9 +932,7 @@ export function forestDefs(): string {
     const bush = bushParts(i * 977 + 13);
     parts.push(`<g id="bush-${i}-base">${bush.base}</g><g id="bush-${i}-top">${bush.top}</g>`);
     // The palm without its shadow and its sway (the forest gives both).
-    const palm = drawPalm(i * 613 + 7, 1)
-      .replace(/^<g transform="translate\(9 12\)".*?<\/g><\/g><\/g>/, "")
-      .replace(/<animateTransform[^>]*\/>/g, "");
+    const palm = palmParts(i * 613 + 7, 1).palm.replace(/<animateTransform[^>]*\/>/g, "");
     parts.push(`<g id="palm-${i}">${palm}</g>`);
     parts.push(`<g id="fern-${i}">${drawFern(i * 271 + 9, 1).replace(/^<circle[^>]*\/>/, "").replace(/<animateTransform[^>]*\/>/g, "")}</g>`);
     parts.push(`<g id="rock-${i}">${noShadow(drawBoulders(i * 331 + 5, 1 + (i % 3)))}</g>`);

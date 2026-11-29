@@ -40,4 +40,19 @@ describe("the demo scenarios", () => {
     expect(played.frames.some((frame) => frame.error)).toBe(false);
     expect(renderRunAnimation(tokens, played.frames)).not.toContain("#8b1a1a");
   });
+
+  it("are well-formed SVG, as an <img> (and the README) needs", () => {
+    // An <img> parses the SVG as strict XML: one stray end tag and nothing shows.
+    for (const scenario of SCENARIOS) {
+      const tokens = tokenizeText(scenario.program);
+      const svg = renderRunAnimation(tokens, play(levelById(scenario.level), tokens).frames);
+      const open: string[] = [];
+      for (const [, end, name, selfClosing] of svg.matchAll(/<(\/?)([\w:-]+)[^>]*?(\/?)>/g)) {
+        if (selfClosing) continue;
+        if (end) expect(open.pop(), `</${name}> in level ${scenario.level}`).toBe(name);
+        else open.push(name);
+      }
+      expect(open, `level ${scenario.level}`).toEqual([]);
+    }
+  });
 });
