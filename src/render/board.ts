@@ -408,13 +408,13 @@ export function captionHeight(text: string, width: number): number {
   return Math.max(CAPTION_HEIGHT, captionLines(text, width).length * CAPTION_LINE + 2 * CAPTION_PAD - 8);
 }
 
-/** A caption below the board; ``height`` keeps captions of one run the same size. */
-export function drawCaption(text: string, width: number, top: number, opacity = 1, height?: number): string {
+/** A caption below the board; ``height`` keeps captions of one run the same size; an error is in red. */
+export function drawCaption(text: string, width: number, top: number, opacity = 1, height?: number, error = false): string {
   const lines = captionLines(text, width);
   const box = height ?? captionHeight(text, width);
   const first = top + (box - lines.length * CAPTION_LINE) / 2 + CAPTION_FONT;
   return (
-    `<g opacity="${opacity}"><rect x="0" y="${top}" width="${width}" height="${box}" fill="#1d2b36"/>` +
+    `<g opacity="${opacity}"><rect x="0" y="${top}" width="${width}" height="${box}" fill="${error ? "#8b1a1a" : "#1d2b36"}"/>` +
     lines
       .map(
         (line, i) =>

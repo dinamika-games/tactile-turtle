@@ -5,6 +5,7 @@ import { SCENARIOS } from "../src/demo.ts";
 import { layoutProgram } from "../src/lang/layout.ts";
 import { tokenizeText } from "../src/lang/tokens.ts";
 import { levelById, play } from "../src/play.ts";
+import { renderRunAnimation } from "../src/render/animation.ts";
 
 describe("the demo scenarios", () => {
   const plate = plateData.plates.find((candidate) => candidate.name === "a4")!;
@@ -20,5 +21,23 @@ describe("the demo scenarios", () => {
     expect(endings.some((played) => played.won)).toBe(true);
     expect(endings.some((played) => played.ending === "Not quite: try again")).toBe(true);
     expect(endings.some((played) => played.ending.includes("needs an END"))).toBe(true);
+  });
+
+  it("show a syntax error in red, with the tile where it is", () => {
+    const tokens = tokenizeText("REPEAT 2\nFORWARD");
+    const played = play(levelById(1), tokens);
+    const last = played.frames[played.frames.length - 1];
+    expect(last.error).toBe(true);
+    expect(last.token?.kind.key).toBe("REPEAT");
+    const picture = renderRunAnimation(tokens, played.frames);
+    expect(picture).toContain('fill="#8b1a1a"');
+    expect(picture).toContain("#ff8a8a");
+  });
+
+  it("show a mistake without red", () => {
+    const tokens = tokenizeText("LEFT");
+    const played = play(levelById(1), tokens);
+    expect(played.frames.some((frame) => frame.error)).toBe(false);
+    expect(renderRunAnimation(tokens, played.frames)).not.toContain("#8b1a1a");
   });
 });

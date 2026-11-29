@@ -105,6 +105,8 @@ function playDay(level: Level, day: Day, tokens: readonly Token[], words: RunWor
   const frames: AnimationFrame[] = [{ world: cloneWorld(world), token: null, caption: level.name }];
   let ending: string;
   let won = false;
+  // A syntax error is shown in red, with the tile where it is.
+  let syntaxError: ParseError | null = null;
   try {
     const program = parse(tokens);
     for (const { token } of run(program, world)) {
@@ -114,7 +116,12 @@ function playDay(level: Level, day: Day, tokens: readonly Token[], words: RunWor
     ending = won ? words.wellDone : words.notQuite;
   } catch (error) {
     ending = error instanceof ParseError || error instanceof RunError ? words.error(error) : String(error);
+    if (error instanceof ParseError) syntaxError = error;
   }
-  frames.push({ world: cloneWorld(world), token: null, caption: ending });
+  frames.push(
+    syntaxError === null
+      ? { world: cloneWorld(world), token: null, caption: ending }
+      : { world: cloneWorld(world), token: syntaxError.token, caption: ending, error: true },
+  );
   return { day, frames, ending, won, world };
 }
