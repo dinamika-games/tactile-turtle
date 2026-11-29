@@ -116,7 +116,7 @@ The parser and the interpreter speak in short sentences and point at the tile in
 * "I can't compare a colour with a number." · "● is called but never defined."
 * "Bump! Something is in the way." · "There is nothing to pick up in front."
 
-A plate with a parse error is never run.
+A plate with a parse error (a syntax error) is never run: its sentence is shown in **red** under the board, and the tile in question is red in the program beside it (`src/play.ts`, `src/render/animation.ts`). Run errors and "Not quite" keep the usual colours.
 
 ## 4. A level
 

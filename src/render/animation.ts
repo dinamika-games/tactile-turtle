@@ -32,6 +32,8 @@ export interface AnimationFrame {
   /** The token just run (null: before the start). */
   readonly token: Token | null;
   readonly caption: string;
+  /** A syntax error: the caption is red, and so is the tile in ``token`` (where the error is). */
+  readonly error?: boolean;
 }
 
 export interface AnimationOptions {
@@ -184,6 +186,9 @@ function englishWord(token: Token): string {
   return token.kind.group === "number" ? String(token.value) : (token.kind.symbol ?? token.kind.key.replace("_", " "));
 }
 
+/** The tile where a syntax error is (its label stays readable on it). */
+const ERROR_FILL = "#ff8a8a";
+
 function sameToken(a: Token | null, b: Token): boolean {
   return a !== null && a.row === b.row && a.column === b.column;
 }
@@ -314,7 +319,7 @@ export function renderRunAnimation(
   frames.forEach((frame, i) => {
     const states = frames.map((_, j) => (j === i ? "1" : "0"));
     parts.push(
-      drawCaption(frame.caption, boardWidth, boardHeight, i === 0 ? 1 : 0, captionSpace).replace(
+      drawCaption(frame.caption, boardWidth, boardHeight, i === 0 ? 1 : 0, captionSpace, frame.error === true).replace(
         "</g>",
         `${timeline.discrete("opacity", states)}</g>`,
       ),
@@ -330,7 +335,9 @@ export function renderRunAnimation(
     const x = rowWidths.get(token.row) ?? 0;
     const width = 14 + chipLabel(token).length * 11.5;
     const y = token.row * (CHIP_HEIGHT + ROW_GAP) + 10;
-    const lit = frames.map((frame) => (sameToken(frame.token, token) ? "#ffd23f" : "#ffffff"));
+    const lit = frames.map((frame) =>
+      sameToken(frame.token, token) ? (frame.error === true ? ERROR_FILL : "#ffd23f") : "#ffffff",
+    );
     parts.push(
       `<rect x="${x0 + x}" y="${y}" width="${width}" height="${CHIP_HEIGHT}" rx="6" fill="${lit[0]}" ` +
         `stroke="${GROUP_STROKE[token.kind.group]}" stroke-width="3">${timeline.discrete("fill", lit)}</rect>` +
