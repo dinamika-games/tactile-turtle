@@ -62,6 +62,8 @@
     "ui.scanning": "جارٍ المسح",
     "ui.come_closer": "اقتربوا قليلًا",
     "ui.show_all": "أظهروا اللوح كله",
+    "ui.corners_missing": "رموز زوايا ناقصة: {count}",
+    "ui.hold_still": "اثبتوا",
     "ui.hold_up": "رتّبوا البطاقات، ثم ارفعوا اللوح أمام الكاميرا.",
     "ui.well_done": "أحسنتم!",
     "ui.not_quite": "ليس تمامًا: حاولوا مجددًا",

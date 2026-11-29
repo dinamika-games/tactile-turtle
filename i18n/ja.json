@@ -62,6 +62,8 @@
     "ui.scanning": "スキャンちゅう",
     "ui.come_closer": "もうすこしちかづいて",
     "ui.show_all": "プレートぜんぶをみせて",
+    "ui.corners_missing": "たりないかどのコード：{count}",
+    "ui.hold_still": "うごかないでね",
     "ui.hold_up": "タイルをならべて、プレートをカメラにむけてね。",
     "ui.well_done": "よくできました！",
     "ui.not_quite": "おしい：もういちど",

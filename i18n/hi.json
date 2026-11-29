@@ -62,6 +62,8 @@
     "ui.scanning": "स्कैन हो रहा है",
     "ui.come_closer": "थोड़ा पास आइए",
     "ui.show_all": "पूरी प्लेट दिखाइए",
+    "ui.corners_missing": "कोने के कोड बाकी: {count}",
+    "ui.hold_still": "स्थिर रखिए",
     "ui.hold_up": "टाइलें लगाइए, फिर प्लेट कैमरे के सामने पकड़िए।",
     "ui.well_done": "शाबाश!",
     "ui.not_quite": "अभी नहीं: फिर से कोशिश करें",

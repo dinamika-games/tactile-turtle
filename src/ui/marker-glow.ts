@@ -2,7 +2,7 @@
 // children see how the computer reads their tiles: brackets lock on to every
 // marker found, the code it read pops out large and springs back onto it,
 // lighting up cell by cell under a sweeping line, its white cells glowing. Tiles glow teal, the anchors of the
-// plate blue. A marker follows the plate smoothly and fades when it is lost.
+// plate (its corner codes) red. A marker follows the plate smoothly and fades when it is lost.
 //
 // Every marker is one quad (a little larger than the marker, for the glow),
 // drawn with a homography so that it stays true under perspective; all the
@@ -67,7 +67,7 @@ float springOut(float t) {
 
 void main() {
   vec2 uv = v_uvq.xy / v_uvq.z;
-  vec3 tint = mix(vec3(0.1, 1.0, 0.75), vec3(0.35, 0.6, 1.0), u_anchor);
+  vec3 tint = mix(vec3(0.1, 1.0, 0.75), vec3(1.0, 0.25, 0.25), u_anchor);
   vec3 hot = vec3(1.0, 0.98, 0.85);
   vec3 ink = vec3(0.02, 0.07, 0.12);
   vec4 c = vec4(0.0);

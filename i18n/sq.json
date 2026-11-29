@@ -62,6 +62,8 @@
     "ui.scanning": "Skanim",
     "ui.come_closer": "Afrohuni pak",
     "ui.show_all": "Tregoni gjithë pllakën",
+    "ui.corners_missing": "Mungojnë kodet e qosheve: {count}",
+    "ui.hold_still": "Mbajeni pa lëvizur",
     "ui.hold_up": "Vendosni pllakëzat, pastaj mbani pllakën para kamerës.",
     "ui.well_done": "Të lumtë!",
     "ui.not_quite": "Jo plotësisht: provoni përsëri",

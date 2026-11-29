@@ -1,7 +1,7 @@
 # Tactile Turtle: Design
 
 **Tactile Turtle is a programming puzzle game for children of about eight to fourteen. They write the programs by hand, with magnetic tiles on a metal plate, and a robot turtle on the screen carries them out.**
-Every tile carries one word of the language: `FORWARD`, `PICK UP`, `REPEAT`, `IF`, `END`, `3`, `RED`, `a`, `TIDE`, and so on. The children set the tiles on the plate row by row, the way a typesetter sets type. While they program, the level stays on the screen, so that they can study it. When they are ready, they hold the plate up to the webcam: the screen shows a spanner and "Scanning", the game reads the plate, and the turtle runs the program.
+Every tile carries one word of the language: `FORWARD`, `PICK UP`, `REPEAT`, `IF`, `END`, `3`, `RED`, `a`, `TIDE`, and so on. The children set the tiles on the plate row by row, the way a typesetter sets type. While they program, the level stays on the screen, so that they can study it. When they are ready, they hold the plate up to the webcam: the screen shows a ring that fills while the game reads the plate (and which corner codes it still misses), and the turtle runs the program.
 
 A level is a small scene on an island: rocks, hatchlings to rescue, boxes to sort, lamps to switch on, gates, coloured coral and a lighthouse. Each level is a robot task like those of the robotics olympiads (sorting, delivering, following a line, finding the way through a maze), and it needs real programming: sequences, loops, conditions, variables, `FOR` loops and procedures. The game runs in the browser, on an iPad or any laptop, so a class needs no installation. The tiles are printed from PDFs in any language, so the same game works in English, German, Serbian, Albanian or Tibetan.
 
@@ -124,7 +124,7 @@ A plate with a parse error is never run.
 
 1. **The task.** The board appears with the turtle, the goal (a glowing outline and one sentence: "Put every box on its colour.") and the **type case**: the tiles this level allows, each with how many may be used. A new tile is introduced with a short animated hint.
 2. **Programming: the level stays on the screen.** The children study the board and set the tiles. (An earlier idea was a black screen, to keep all eyes on the plate; but children need to look at the level to plan.)
-3. **Scanning.** They hold the plate up. The screen shows a spanner, the word "Scanning" and a ring that fills (section 5).
+3. **Scanning.** They hold the plate up. The screen shows a ring that fills, and until the whole plate is seen, which corner codes are still missing (section 5).
 4. **The run.** The turtle runs the program; the tile being run lights up in a picture of the plate.
 5. **The days.** If the first day succeeds, the turtle runs the same program on the other variants of the level, faster. The level is won when every day succeeds.
 6. **The reward.** Points, stars, and the next level opens.
@@ -212,7 +212,7 @@ So the program is uniquely reconstructed from overlapping parts. A program is ac
 ### The screens while scanning (`src/render/screens.ts`)
 
 * No plate: **the level**, with its name and goal.
-* A plate: the level dimmed, and over it a **spanner**, "**Scanning**" and a ring: the first half fills with the coverage of the plate, the second half while it stays the same. Hints: "Come a little closer" (when the anchors are smaller than 26 px) and "Show all of the plate".
+* A plate: the level dimmed, and over it a ring: the first half fills with the coverage of the plate, the second half while it stays the same. In the ring: while corner codes (anchors) are still missing, a **little plate** with the missing ones in **red**, pulsing, and the label "**Corner codes missing: N**" (the anchors not read in any frame so far, `MergedPlate.missingAnchors`); otherwise the **spanner**, with "**Scanning**" before any plate is seen, "**Hold still**" once the plate is complete, and "**Show all of the plate**" when the anchors are there but the plate is not complete yet. Hint: "Come a little closer" (when the anchors are smaller than 26 px).
 * Read: a chime, the picture of the read program, and the run.
 
 ### Cameras, distances and focus
@@ -238,7 +238,7 @@ Measured with the virtual webcam (section 13), which renders a 65° webcam with 
 3. **Journeys** (section 8): Continue the last one, + New journey (named with the date and time, or typed), the others, and Delete (with a question).
 4. **Worlds:** the ten worlds with the stars collected; a world is open when one of its levels is.
 5. **Levels of the world:** open ones with their stars, locked ones with 🔒.
-6. **The level:** the board with the name and the goal; the webcam beside it (a column on the right in landscape, a strip at the bottom in portrait, never over the level), where every marker read lights up (`src/ui/marker-glow.ts`, WebGL: brackets lock on, the code read pops out and springs back, cell by cell; tiles teal, anchors blue); the scanning ring over the dimmed level; the run; the **reward** (stars, points, Next level with its 15-second countdown, Try again, Levels, 🏠).
+6. **The level:** the board with the name and the goal; the webcam beside it (a column on the right in landscape, a strip at the bottom in portrait, never over the level), where every marker read lights up (`src/ui/marker-glow.ts`, WebGL: brackets lock on, the code read pops out and springs back, cell by cell; tiles teal, the anchors (corner codes) red); the scanning ring over the dimmed level; the run; the **reward** (stars, points, Next level with its 15-second countdown, Try again, Levels, 🏠).
 
 Every screen is a step in the browser's history: Back (the button, the browser's, Esc, or a swipe on a tablet) goes to the previous screen; 🏠 leads to the start from the worlds, the levels and the reward. Buttons are large for tablets, and lift under the mouse where there is one. Everything is fitted to the screen (tested on emulated tablets in both orientations).
 

@@ -62,6 +62,8 @@
     "ui.scanning": "Taranıyor",
     "ui.come_closer": "Biraz yaklaşın",
     "ui.show_all": "Plakanın tamamını gösterin",
+    "ui.corners_missing": "Eksik köşe kodları: {count}",
+    "ui.hold_still": "Kıpırdamayın",
     "ui.hold_up": "Karoları dizin, sonra plakayı kameraya tutun.",
     "ui.well_done": "Aferin!",
     "ui.not_quite": "Tam değil: tekrar deneyin",

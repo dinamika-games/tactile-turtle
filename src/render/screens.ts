@@ -1,5 +1,6 @@
 // The screens around the plate (DESIGN.md, section 6): black while the
-// children program, and a spanner with "Scanning" while the plate is read.
+// children program, and a ring while the plate is read: around a little
+// plate with the corner codes still missing in red, or the spanner.
 
 import { escapeXml } from "./board.ts";
 
@@ -21,9 +22,42 @@ export interface ScanningOptions {
   readonly hint?: string;
   /** The URL of the spanner sprite (else the vector spanner is drawn). */
   readonly spanner?: string;
+  /** A little plate drawn in the ring instead of the spanner: which corner codes were read. */
+  readonly plate?: PlateSketch;
 }
 
-/** The scanning screen as SVG: black, a turning spanner, a ring, the word. */
+export interface PlateSketch {
+  /** In millimetres. */
+  readonly width: number;
+  readonly height: number;
+  /** The anchors (corner codes): their top left corner and size in millimetres. */
+  readonly anchors: readonly { readonly x: number; readonly y: number; readonly size: number; readonly missing: boolean }[];
+}
+
+/** The plate, fitted into a box of the given size around (cx, cy): read codes white, missing ones red and pulsing. */
+function plateSketch(sketch: PlateSketch, cx: number, cy: number, boxWidth: number, boxHeight: number): string {
+  const scale = Math.min(boxWidth / sketch.width, boxHeight / sketch.height);
+  const left = cx - (sketch.width * scale) / 2;
+  const top = cy - (sketch.height * scale) / 2;
+  const pulse =
+    `<animate attributeName="opacity" values="1;0.35;1" dur="1s" repeatCount="indefinite"/>`;
+  return (
+    `<rect x="${left.toFixed(1)}" y="${top.toFixed(1)}" width="${(sketch.width * scale).toFixed(1)}" ` +
+    `height="${(sketch.height * scale).toFixed(1)}" rx="4" fill="#f4f4f4" fill-opacity="0.12" stroke="#bbb" stroke-width="2"/>` +
+    sketch.anchors
+      .map((anchor) => {
+        const attributes =
+          `x="${(left + anchor.x * scale).toFixed(1)}" y="${(top + anchor.y * scale).toFixed(1)}" ` +
+          `width="${(anchor.size * scale).toFixed(1)}" height="${(anchor.size * scale).toFixed(1)}" rx="1.5"`;
+        return anchor.missing
+          ? `<rect ${attributes} fill="#ff4040">${pulse}</rect>`
+          : `<rect ${attributes} fill="#fff"/>`;
+      })
+      .join("")
+  );
+}
+
+/** The scanning screen as SVG: black, a ring around the spanner (or the plate), the word. */
 export function scanningScreen(options: ScanningOptions): string {
   const { width, height, progress } = options;
   const cx = width / 2;
@@ -38,7 +72,9 @@ export function scanningScreen(options: ScanningOptions): string {
     `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ffb703" stroke-width="10" stroke-linecap="round" ` +
     `stroke-dasharray="${(circumference * progress).toFixed(1)} ${circumference.toFixed(1)}" ` +
     `transform="rotate(-90 ${cx} ${cy})"/>` +
-    (options.spanner !== undefined
+    (options.plate !== undefined
+      ? plateSketch(options.plate, cx, cy, r * 1.45, r * 1.2)
+      : options.spanner !== undefined
       ? `<image href="${options.spanner}" x="${cx - spannerSize / 2}" y="${cy - spannerSize / 2}" width="${spannerSize}" height="${spannerSize}"/>`
       : `<g transform="translate(${cx - spannerSize / 2} ${cy - spannerSize / 2}) scale(${spannerSize / 100})">` +
         `<path d="${spannerPath()}" fill="#e6e6e6"/></g>`) +

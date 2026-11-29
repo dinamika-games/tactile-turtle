@@ -42,6 +42,8 @@ export interface PlateReading {
   readonly sees: (point: Point, marginShare: number) => boolean;
   /** The homography from the plate (mm) to the picture (pixels). */
   readonly toImage: Homography;
+  /** The ids of the anchors read in this frame (and agreeing with each other). */
+  readonly anchors: readonly number[];
 }
 
 export interface Anchor {
@@ -217,6 +219,7 @@ export interface ReadingData {
   readonly rows: readonly (readonly PlacedTile[])[];
   readonly toImage: Homography;
   readonly frame: FrameSize;
+  readonly anchors: readonly number[];
   /** The median size of the anchors in the picture, in pixels (to ask to come closer). */
   readonly anchorPixels: number;
 }
@@ -231,6 +234,7 @@ export function toData(reading: PlateReading, frame: FrameSize, markers: readonl
     rows: reading.rows,
     toImage: reading.toImage,
     frame: { width: frame.width, height: frame.height },
+    anchors: reading.anchors,
     anchorPixels: sizes.length > 0 ? sizes[Math.floor(sizes.length / 2)] : 0,
   };
 }
@@ -241,6 +245,7 @@ export function fromData(data: ReadingData): PlateReading {
     rows: data.rows,
     toImage: data.toImage,
     sees: makeSees(data.toImage, data.frame),
+    anchors: data.anchors,
   };
 }
 
@@ -291,6 +296,7 @@ export function readPlate(markers: readonly DetectedMarker[], frame: FrameSize):
     rows: rows.map((row) => withTouching(row.sort((a, b) => a.column - b.column))),
     sees,
     toImage,
+    anchors: anchors.map(({ anchor }) => anchor.id),
   };
 }
 

@@ -62,6 +62,8 @@
     "ui.scanning": "Scanning",
     "ui.come_closer": "Come a little closer",
     "ui.show_all": "Show all of the plate",
+    "ui.corners_missing": "Corner codes missing: {count}",
+    "ui.hold_still": "Hold still",
     "ui.hold_up": "Set the tiles, then hold the plate up to the camera.",
     "ui.well_done": "Well done!",
     "ui.not_quite": "Not quite: try again",

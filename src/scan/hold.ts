@@ -18,7 +18,7 @@
 
 import { TILE_GEOMETRY } from "../lang/catalogue.ts";
 import type { Point } from "./geometry.ts";
-import { slotTopLeft, withTouching, type PlacedTile, type PlateReading, type PlateSpec } from "./plate.ts";
+import { anchorsOf, slotTopLeft, type Anchor, withTouching, type PlacedTile, type PlateReading, type PlateSpec } from "./plate.ts";
 
 export interface MergeOptions {
   /** A tile counts if it was seen in at least this share of the frames that had it in view. */
@@ -38,6 +38,8 @@ export interface MergedPlate {
   /** The share of slots that were in view in at least ``minViews`` frames. */
   readonly coverage: number;
   readonly complete: boolean;
+  /** The anchors (the corner codes at the ends of the rows) not read in any frame yet. */
+  readonly missingAnchors: readonly Anchor[];
 }
 
 // The points of a tile's marker that must be in the picture for it to be read.
@@ -117,7 +119,9 @@ export function mergeReadings(
     views.push(rowViews);
   }
   const coverage = covered / (plate.rows * plate.columns);
-  return { plate, rows, views, coverage, complete: coverage === 1 };
+  const seenAnchors = new Set(same.flatMap((reading) => reading.anchors));
+  const missingAnchors = anchorsOf(plate).filter((anchor) => !seenAnchors.has(anchor.id));
+  return { plate, rows, views, coverage, complete: coverage === 1, missingAnchors };
 }
 
 function slotCentre(plate: PlateSpec, row: number, column: number): Point {
