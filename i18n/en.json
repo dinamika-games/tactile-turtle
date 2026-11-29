@@ -71,7 +71,7 @@
     "ui.try_again": "Try again",
     "ui.reset": "Show the start",
     "ui.camera_failed": "The camera did not start: {error}",
-    "goal.reach": "Walk to the sea.",
+    "goal.reach": "Walk to the sea in the dashed frame.",
     "goal.reach_colour": "Follow the line to the {colour} cell.",
     "goal.sorted": "Put every box on its colour.",
     "goal.home": "Bring the hatchlings to the sea.",

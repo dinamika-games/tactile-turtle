@@ -71,7 +71,7 @@
     "ui.try_again": "Ponovo",
     "ui.reset": "Na početak",
     "ui.camera_failed": "Kamera se nije pokrenula: {error}",
-    "goal.reach": "Idite do mora.",
+    "goal.reach": "Idite do mora u isprekidanom okviru.",
     "goal.reach_colour": "Pratite liniju do polja {colour}.",
     "goal.sorted": "Stavite svaku kutiju na njenu boju.",
     "goal.home": "Odnesite mladunčad u more.",

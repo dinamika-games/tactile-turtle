@@ -71,7 +71,7 @@
     "ui.try_again": "Otra vez",
     "ui.reset": "Ver el inicio",
     "ui.camera_failed": "La cámara no arrancó: {error}",
-    "goal.reach": "Caminad hasta el mar.",
+    "goal.reach": "Caminad hasta el mar del marco punteado.",
     "goal.reach_colour": "Seguid la línea hasta la casilla {colour}.",
     "goal.sorted": "Poned cada caja sobre su color.",
     "goal.home": "Llevad las crías al mar.",

@@ -71,7 +71,7 @@
     "ui.try_again": "De novo",
     "ui.reset": "Ver o início",
     "ui.camera_failed": "A câmera não ligou: {error}",
-    "goal.reach": "Caminhem até o mar.",
+    "goal.reach": "Caminhem até o mar na moldura tracejada.",
     "goal.reach_colour": "Sigam a linha até a casa {colour}.",
     "goal.sorted": "Coloquem cada caixa sobre a sua cor.",
     "goal.home": "Levem os filhotes até o mar.",

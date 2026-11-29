@@ -71,7 +71,7 @@
     "ui.try_again": "Tekrar",
     "ui.reset": "Başa dön",
     "ui.camera_failed": "Kamera başlamadı: {error}",
-    "goal.reach": "Denize kadar yürüyün.",
+    "goal.reach": "Kesik çizgili çerçevedeki denize kadar yürüyün.",
     "goal.reach_colour": "Çizgiyi {colour} kareye kadar izleyin.",
     "goal.sorted": "Her kutuyu kendi renginin üstüne koyun.",
     "goal.home": "Yavruları denize götürün.",

@@ -71,7 +71,7 @@
     "ui.try_again": "Nochmal",
     "ui.reset": "Zum Anfang",
     "ui.camera_failed": "Die Kamera startete nicht: {error}",
-    "goal.reach": "Lauft zum Meer.",
+    "goal.reach": "Lauft zum Meer im gestrichelten Rahmen.",
     "goal.reach_colour": "Folgt der Linie bis zum Feld {colour}.",
     "goal.sorted": "Stellt jede Kiste auf ihre Farbe.",
     "goal.home": "Bringt die Babys ins Meer.",

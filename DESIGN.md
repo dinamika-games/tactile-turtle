@@ -139,7 +139,7 @@ A day in `data/levels.json` is its map (`src/world/world.ts`: `.` sand, `#` rock
 
 ### Goals (`src/world/goals.ts`)
 
-Reach a cell (or a cell of a colour); every box on the floor of its colour; so many hatchlings home; every lamp on; a pattern painted (the cells to paint are shown as dashed frames in their colours).
+Reach a cell (shown as a white dashed frame, since a map may have several cells of sea) or a cell of a colour; every box on the floor of its colour; so many hatchlings home; every lamp on; a pattern painted (the cells to paint are shown as dashed frames in their colours).
 
 ### The kit and the type case
 

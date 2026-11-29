@@ -71,7 +71,7 @@
     "ui.try_again": "Ancora",
     "ui.reset": "Torna all'inizio",
     "ui.camera_failed": "La videocamera non è partita: {error}",
-    "goal.reach": "Camminate fino al mare.",
+    "goal.reach": "Camminate fino al mare nella cornice tratteggiata.",
     "goal.reach_colour": "Seguite la linea fino alla casella {colour}.",
     "goal.sorted": "Mettete ogni scatola sul suo colore.",
     "goal.home": "Portate i cuccioli al mare.",
