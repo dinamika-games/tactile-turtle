@@ -17,6 +17,7 @@ import {
   drawCaption,
   drawColourCell,
   drawGrid,
+  drawSceneryOf,
   drawGoalCell,
   drawGround,
   drawLampGlow,
@@ -223,6 +224,7 @@ export function renderRunAnimation(
     }
   }
   parts.push(drawGrid(first));
+  parts.push(drawSceneryOf(first, skin));
   parts.push(drawTargets(options.targets));
   parts.push(drawGoalCell(options.goal));
 
@@ -281,7 +283,7 @@ export function renderRunAnimation(
           close,
       );
     } else if (thing.kind === "ROCK") {
-      parts.push(`<g transform="translate(${at(sequence[0])})"${shadow}>${drawThingShape(thing, skin)}</g>`);
+      // The rocks of the map are the land and the reefs of the scenery.
     } else {
       // A hatchling or a box: picked up, it floats onto the turtle's back (the
       // real thing, in its own colour), and back down when dropped.
@@ -357,7 +359,9 @@ export function renderRunAnimation(
 
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">` +
-    `<rect width="${width}" height="${height}" fill="#fffaf0"/>${parts.join("")}</svg>`
+    // The paper behind the program, but not behind the board (the WebGL
+    // landscape shows through there, src/ui/terrain-gl.ts).
+    `<path d="M0 0H${width}V${height}H0Z M0 0V${boardHeight}H${boardWidth}V0Z" fill="#fffaf0" fill-rule="evenodd"/>${parts.join("")}</svg>`
   );
 }
 

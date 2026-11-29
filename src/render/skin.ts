@@ -7,6 +7,8 @@ import manifest from "../../assets/sprites/manifest.json" with { type: "json" };
 export interface Skin {
   /** The URL (or data URI) of a sprite, by its name in the manifest. */
   href(name: string): string;
+  /** Whether there is such a sprite (the scenery of assets/scenery/ is optional). */
+  has?(name: string): boolean;
 }
 
 /** The share of a turtle sprite's square taken by the length of the turtle. */
@@ -22,6 +24,7 @@ export function skinFrom(urls: Record<string, string>): Skin {
   const missing = SPRITE_NAMES.filter((name) => !(name in urls));
   if (missing.length > 0) throw new Error(`Missing sprites: ${missing.join(", ")}`);
   return {
+    has: (name) => name in urls,
     href: (name) => {
       const url = urls[name];
       if (url === undefined) throw new Error(`No sprite named ${JSON.stringify(name)}`);

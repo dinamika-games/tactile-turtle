@@ -8,8 +8,9 @@
 
 import type { Colour, Thing, World } from "../world/world.ts";
 import { THING_EXTENT, TURTLE_EXTENT, variant, type Skin } from "./skin.ts";
+import { CELL, drawPathGrid, drawScenery, drawTerrain, terrainDefs } from "./terrain.ts";
 
-export const CELL = 64;
+export { CELL };
 
 export const PALETTE: Record<Colour, string> = {
   RED: "#d7263d",
@@ -59,8 +60,9 @@ export function boardDefs(): string {
   <stop offset="0" stop-color="#fff" stop-opacity="0.45"/><stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
 </linearGradient>
 <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
-  <stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1b1206" stop-opacity="0.35"/>
+  <stop offset="0.65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#06202a" stop-opacity="0.3"/>
 </radialGradient>
+${terrainDefs()}
 </defs>`;
 }
 
@@ -97,62 +99,58 @@ export function spriteImage(skin: Skin, name: string, size: number, cx = 0, cy =
   return `<image href="${skin.href(name)}" x="${(cx - side / 2).toFixed(1)}" y="${(cy - side / 2).toFixed(1)}" width="${side.toFixed(1)}" height="${side.toFixed(1)}"/>`;
 }
 
-/** The ground: sand everywhere (with grain), then the sea (with caustics). */
-export function drawGround(world: World, skin?: Skin): string {
-  if (skin !== undefined) {
-    // Sprites: a tile of sand or sea per cell, the variants chosen by position.
-    const tiles: string[] = [];
-    for (let y = 0; y < world.height; y++) {
-      for (let x = 0; x < world.width; x++) {
-        const sea = world.cells[y][x].floor === "SEA";
-        const name = sea ? `sea-${variant(x * 31 + y * 17, 8)}` : `sand-${variant(x * 13 + y * 29, 4)}`;
-        tiles.push(`<image href="${skin.href(name)}" x="${x * CELL}" y="${y * CELL}" width="${CELL + 0.5}" height="${CELL + 0.5}"/>`);
-      }
-    }
-    return tiles.join("");
-  }
-  const width = world.width * CELL;
-  const height = world.height * CELL;
-  const sea: string[] = [];
-  for (let y = 0; y < world.height; y++) {
-    for (let x = 0; x < world.width; x++) {
-      if (world.cells[y][x].floor === "SEA") {
-        sea.push(`<rect x="${x * CELL}" y="${y * CELL}" width="${CELL}" height="${CELL}"/>`);
-      }
-    }
-  }
-  return (
-    `<g filter="url(#grain)"><rect width="${width}" height="${height}" fill="url(#sand)"/></g>` +
-    (sea.length > 0 ? `<g filter="url(#caustics)" fill="url(#sea)">${sea.join("")}</g>` : "")
-  );
+/**
+ * The ground: one landscape (src/render/terrain.ts) of sand, sea and land
+ * with the scenery on it; the skin is not used for the ground any more.
+ */
+export function drawGround(world: World, _skin?: Skin): string {
+  return drawTerrain(world);
 }
 
-/** A coloured cell (coral painted on the sand), with its symbol. */
+/** What grows and lives on the land and the reefs (the rocks of the map). */
+export function drawSceneryOf(world: World, skin?: Skin): string {
+  return drawScenery(world, skin);
+}
+
+/** The darker edge and the lighter middle of each game colour, for the coloured floor. */
+const FLOOR_SHADES: Record<Colour, { edge: string; light: string }> = {
+  RED: { edge: "#8f1323", light: "#f2717f" },
+  GREEN: { edge: "#1b6232", light: "#7fd394" },
+  BLUE: { edge: "#173f8a", light: "#7fa9ee" },
+  YELLOW: { edge: "#a78100", light: "#fff08a" },
+};
+
+/**
+ * A coloured cell: a tile of painted stone set in the sand, with its symbol
+ * in a corner and large and faint in the middle (for colour-blind players).
+ */
 export function drawColourCell(colour: Colour, x: number, y: number, opacity = 1, skin?: Skin): string {
   const px = x * CELL;
   const py = y * CELL;
-  if (skin !== undefined) {
-    return `<g opacity="${opacity}"><image href="${skin.href(`cell-${colour.toLowerCase()}`)}" x="${px}" y="${py}" width="${CELL + 0.5}" height="${CELL + 0.5}"/></g>`;
+  const sprite = `floor-${colour.toLowerCase()}`;
+  if (skin?.has?.(sprite)) {
+    return (
+      `<g opacity="${opacity}"><rect x="${px + 5}" y="${py + 7}" width="${CELL - 8}" height="${CELL - 8}" rx="11" fill="#3b2a12" opacity="0.22"/>` +
+      `<image href="${skin.href(sprite)}" x="${px + 2}" y="${py + 2}" width="${CELL - 4}" height="${CELL - 4}"/></g>`
+    );
   }
+  const { edge, light } = FLOOR_SHADES[colour];
+  const id = `floor-${colour.toLowerCase()}`;
   return (
-    `<g opacity="${opacity}"><rect x="${px + 3}" y="${py + 3}" width="${CELL - 6}" height="${CELL - 6}" rx="10" ` +
-    `fill="${PALETTE[colour]}" fill-opacity="0.6"/>` +
-    colourSymbol(colour, px + CELL - 13, py + 13, 6, PALETTE[colour]) +
+    `<g opacity="${opacity}">` +
+    `<radialGradient id="${id}-${x}-${y}" cx="0.35" cy="0.3" r="0.85"><stop offset="0" stop-color="${light}"/><stop offset="0.7" stop-color="${PALETTE[colour]}"/></radialGradient>` +
+    `<rect x="${px + 5}" y="${py + 7}" width="${CELL - 8}" height="${CELL - 8}" rx="11" fill="#3b2a12" opacity="0.25"/>` +
+    `<rect x="${px + 4}" y="${py + 4}" width="${CELL - 8}" height="${CELL - 8}" rx="11" fill="url(#${id}-${x}-${y})" stroke="${edge}" stroke-width="2.5"/>` +
+    `<path d="M${px + 12} ${py + 9}H${px + CELL - 20}" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0.45"/>` +
+    `<g opacity="0.18">${colourSymbol(colour, px + CELL / 2, py + CELL / 2 + 2, 15, edge)}</g>` +
+    `<g stroke="${edge}" stroke-width="1.5">${colourSymbol(colour, px + CELL - 15, py + 15, 6, "#fff")}</g>` +
     `</g>`
   );
 }
 
+/** The lines between the cells where the turtle can go, to count the steps by. */
 export function drawGrid(world: World): string {
-  const parts: string[] = [];
-  const width = world.width * CELL;
-  const height = world.height * CELL;
-  for (let y = 0; y <= world.height; y++) {
-    parts.push(`<line x1="0" y1="${y * CELL}" x2="${width}" y2="${y * CELL}"/>`);
-  }
-  for (let x = 0; x <= world.width; x++) {
-    parts.push(`<line x1="${x * CELL}" y1="0" x2="${x * CELL}" y2="${height}"/>`);
-  }
-  return `<g stroke="#c9ad74" stroke-width="1" opacity="0.35">${parts.join("")}</g>`;
+  return drawPathGrid(world);
 }
 
 /** How large each kind of thing is drawn as a sprite (the thing itself, in pixels). */
@@ -440,12 +438,14 @@ export function renderBoard(world: World, options: BoardOptions = {}): string {
     }
   }
   parts.push(drawGrid(world));
+  parts.push(drawScenery(world, skin));
   parts.push(drawTargets(options.targets));
   parts.push(drawGoalCell(options.goal));
   for (let y = 0; y < world.height; y++) {
     for (let x = 0; x < world.width; x++) {
       const thing = world.cells[y][x].thing;
-      if (thing === null) continue;
+      // The rocks of the map are the land and the reefs of the scenery.
+      if (thing === null || thing.kind === "ROCK") continue;
       const at = `translate(${x * CELL + CELL / 2} ${y * CELL + CELL / 2})`;
       if (skin === undefined && thing.kind === "LAMP" && thing.on) parts.push(`<g transform="${at}">${drawLampGlow()}</g>`);
       const shadow = skin === undefined ? ' filter="url(#shadow)"' : "";
