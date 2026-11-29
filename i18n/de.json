@@ -75,6 +75,7 @@
     "goal.reach_colour": "Folgt der Linie bis zum Feld {colour}.",
     "goal.sorted": "Stellt jede Kiste auf ihre Farbe.",
     "goal.home": "Bringt die Babys ins Meer.",
+    "goal.home_one": "Bringt das Baby ins Meer.",
     "goal.lamps": "Schaltet jede Lampe ein.",
     "goal.painted": "Malt die Felder in den gestrichelten Rahmen an.",
     "world.1": "Der Nest-Strand",

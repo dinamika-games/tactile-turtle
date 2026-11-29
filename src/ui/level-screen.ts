@@ -38,7 +38,11 @@ export interface LevelContext {
 export function goalText(level: Level): string {
   return dayGoals(level, level.days[0])
     .map((goal) =>
-      goal.kind === "reach_colour" ? t("goal.reach_colour", { colour: tileWord(goal.colour) }) : t(`goal.${goal.kind}`),
+      goal.kind === "reach_colour"
+        ? t("goal.reach_colour", { colour: tileWord(goal.colour) })
+        : goal.kind === "home" && goal.count === 1
+          ? t("goal.home_one")
+          : t(`goal.${goal.kind}`),
     )
     .join(" ");
 }

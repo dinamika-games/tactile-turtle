@@ -75,6 +75,7 @@
     "goal.reach_colour": "せんにそって{colour}のマスまでいこう。",
     "goal.sorted": "はこをそれぞれのいろのうえにおこう。",
     "goal.home": "こがめをうみへつれていこう。",
+    "goal.home_one": "こがめをうみへつれていこう。",
     "goal.lamps": "ランプをぜんぶつけよう。",
     "goal.painted": "点線のわくのマスをぬろう。",
     "world.1": "すのはま",

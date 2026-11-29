@@ -53,7 +53,7 @@ export function goalSentence(level: Level): string {
         case "sorted":
           return "Put every box on its colour.";
         case "home":
-          return "Bring the hatchlings to the sea.";
+          return goal.count === 1 ? "Bring the hatchling to the sea." : "Bring the hatchlings to the sea.";
         case "lamps":
           return "Switch on every lamp.";
         case "painted":
