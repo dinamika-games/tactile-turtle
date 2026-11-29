@@ -7,7 +7,7 @@
 
 import { ParseError } from "../lang/parser.ts";
 import { tokenize, type Token } from "../lang/tokens.ts";
-import { dayGoals, goalSentence, levelTargets, play, type Level, type RunWords } from "../play.ts";
+import { dayGoals, goalSentence, levelGoalCell, levelTargets, play, type Level, type RunWords } from "../play.ts";
 import { renderRunAnimation } from "../render/animation.ts";
 import { renderBoard } from "../render/board.ts";
 import { scanningOverlay } from "../render/screens.ts";
@@ -46,6 +46,7 @@ export function goalText(level: Level): string {
 export function levelBoard(level: Level, skin: Skin): string {
   return renderBoard(dayWorld(level.days[0]), {
     targets: levelTargets(level),
+    goal: levelGoalCell(level),
     caption: `${t("ui.level", { n: level.id })}: ${t(`level.${level.id}`)}\n${goalText(level) || goalSentence(level)}`,
     skin,
   });
@@ -177,7 +178,7 @@ export async function openLevel(level: Level, context: LevelContext): Promise<vo
     const tokens = tokenize(rows);
     const played = play(level, tokens, runWords());
     const stepMs = 600;
-    const animation = renderRunAnimation(tokens, played.frames, { stepMs, loop: false, skin, word: (token) => tileWord(token.kind.key), targets: levelTargets(level, played.day) });
+    const animation = renderRunAnimation(tokens, played.frames, { stepMs, loop: false, skin, word: (token) => tileWord(token.kind.key), targets: levelTargets(level, played.day), goal: levelGoalCell(level, played.day) });
     showOn(stage, animation);
     await new Promise((resolve) => setTimeout(resolve, (played.frames.length + 3) * stepMs));
     if (played.won) {

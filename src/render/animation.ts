@@ -17,6 +17,7 @@ import {
   drawCaption,
   drawColourCell,
   drawGrid,
+  drawGoalCell,
   drawGround,
   drawLampGlow,
   drawTargets,
@@ -47,6 +48,8 @@ export interface AnimationOptions {
   readonly word?: (token: Token) => string;
   /** The colours to paint (a "painted" goal), drawn as dashed frames. */
   readonly targets?: readonly (readonly (Colour | null)[])[];
+  /** The cell to walk to (a "reach" goal), drawn as a dashed frame. */
+  readonly goal?: { readonly x: number; readonly y: number };
 }
 
 /** The share of a step spent standing still before moving. */
@@ -216,6 +219,7 @@ export function renderRunAnimation(
   }
   parts.push(drawGrid(first));
   parts.push(drawTargets(options.targets));
+  parts.push(drawGoalCell(options.goal));
 
   // The things.
   const all = frames.map((frame) => placements(frame.world));

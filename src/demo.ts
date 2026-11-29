@@ -7,7 +7,7 @@
 import plateData from "../data/plate.json" with { type: "json" };
 import { layoutProgram } from "./lang/layout.ts";
 import { tokenizeText } from "./lang/tokens.ts";
-import { goalSentence, levelById, play } from "./play.ts";
+import { goalSentence, levelById, levelGoalCell, levelTargets, play } from "./play.ts";
 import { renderRunAnimation } from "./render/animation.ts";
 import { renderBoard } from "./render/board.ts";
 import { renderPlate } from "./render/plate.ts";
@@ -96,6 +96,8 @@ async function playScenario(
       const board = renderBoard(parseMap(level.days[0].map), {
         caption: `Level ${level.id}: ${level.name}\n${goalSentence(level)}`,
         skin,
+        targets: levelTargets(level),
+        goal: levelGoalCell(level),
       });
       show(board, `Level ${level.id}. The children study the level and set the tiles on the plate. ${scenario.about}`);
       await sleep(5000);
@@ -116,7 +118,7 @@ async function playScenario(
       // 4. The run.
       const played = play(level, tokenizeText(scenario.program));
       const stepMs = 550;
-      show(renderRunAnimation(tokenizeText(scenario.program), played.frames, { stepMs, loop: false, skin }), "The turtle runs the program.");
+      show(renderRunAnimation(tokenizeText(scenario.program), played.frames, { stepMs, loop: false, skin, targets: levelTargets(level, played.day), goal: levelGoalCell(level, played.day) }), "The turtle runs the program.");
       await sleep(played.frames.length * stepMs);
       const narration = played.won ? "Well done! On to the next level." : `${played.ending.replace(/\.$/, "")}. The children change the plate and try again.`;
       stage.ownerDocument.getElementById("narration")!.textContent = narration;

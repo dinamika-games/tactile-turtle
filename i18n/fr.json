@@ -71,7 +71,7 @@
     "ui.try_again": "Encore",
     "ui.reset": "Revoir le début",
     "ui.camera_failed": "La caméra n’a pas démarré : {error}",
-    "goal.reach": "Marchez jusqu’à la mer.",
+    "goal.reach": "Marchez jusqu’à la mer dans le cadre en pointillés.",
     "goal.reach_colour": "Suivez la ligne jusqu’à la case {colour}.",
     "goal.sorted": "Posez chaque caisse sur sa couleur.",
     "goal.home": "Amenez les bébés tortues à la mer.",

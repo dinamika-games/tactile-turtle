@@ -340,6 +340,19 @@ export interface BoardOptions {
   readonly skin?: Skin;
   /** The colours to paint (a "painted" goal), drawn as dashed frames. */
   readonly targets?: readonly (readonly (Colour | null)[])[];
+  /** The cell to walk to (a "reach" goal), drawn as a dashed frame. */
+  readonly goal?: { readonly x: number; readonly y: number };
+}
+
+/** The cell to walk to: a dashed frame, so it stands out among several cells of sea. */
+export function drawGoalCell(goal: { readonly x: number; readonly y: number } | undefined): string {
+  if (goal === undefined) return "";
+  // White dashes on a dark line: they show on the sea, on the foam and on the sand alike.
+  const frame = `x="${goal.x * CELL + 6}" y="${goal.y * CELL + 6}" width="${CELL - 12}" height="${CELL - 12}" rx="8" fill="none"`;
+  return (
+    `<g pointer-events="none"><rect ${frame} stroke="#1d2b36" stroke-width="8"/>` +
+    `<rect ${frame} stroke="#ffffff" stroke-width="5" stroke-dasharray="10 7"/></g>`
+  );
 }
 
 /** The cells to paint: a dashed frame in the colour, and a faint wash. */
@@ -428,6 +441,7 @@ export function renderBoard(world: World, options: BoardOptions = {}): string {
   }
   parts.push(drawGrid(world));
   parts.push(drawTargets(options.targets));
+  parts.push(drawGoalCell(options.goal));
   for (let y = 0; y < world.height; y++) {
     for (let x = 0; x < world.width; x++) {
       const thing = world.cells[y][x].thing;

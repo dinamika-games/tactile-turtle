@@ -71,7 +71,7 @@
     "ui.try_again": "再试一次",
     "ui.reset": "回到开始",
     "ui.camera_failed": "摄像头无法启动：{error}",
-    "goal.reach": "走到海边。",
+    "goal.reach": "走到虚线框里的海。",
     "goal.reach_colour": "沿着线走到{colour}色格子。",
     "goal.sorted": "把每个箱子放到它的颜色上。",
     "goal.home": "把小海龟送到海里。",

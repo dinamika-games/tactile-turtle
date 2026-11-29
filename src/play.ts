@@ -29,6 +29,12 @@ export function levelTargets(level: Level, day: Day = level.days[0]): (Colour | 
   return goal?.kind === "painted" ? paintTargets(goal.pattern) : undefined;
 }
 
+/** The cell to walk to on a day of the level (its "reach" goal), if any; the first day by default. */
+export function levelGoalCell(level: Level, day: Day = level.days[0]): { x: number; y: number } | undefined {
+  const goal = dayGoals(level, day).find((candidate) => candidate.kind === "reach");
+  return goal?.kind === "reach" ? { x: goal.x, y: goal.y } : undefined;
+}
+
 export function levelById(id: number): Level {
   const level = levelsData.levels.find((candidate) => candidate.id === id) as unknown as Level | undefined;
   if (level === undefined) throw new Error(`There is no level ${id}.`);
@@ -41,7 +47,7 @@ export function goalSentence(level: Level): string {
     .map((goal) => {
       switch (goal.kind) {
         case "reach":
-          return "Walk to the sea.";
+          return "Walk to the sea in the dashed frame.";
         case "reach_colour":
           return `Follow the line to the ${goal.colour.toLowerCase()} cell.`;
         case "sorted":

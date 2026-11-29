@@ -71,7 +71,7 @@
     "ui.try_again": "Përsëri",
     "ui.reset": "Te fillimi",
     "ui.camera_failed": "Kamera nuk u nis: {error}",
-    "goal.reach": "Ecni deri te deti.",
+    "goal.reach": "Ecni deri te deti në kornizën me vija të ndërprera.",
     "goal.reach_colour": "Ndiqni vijën deri te kutia {colour}.",
     "goal.sorted": "Vendoseni çdo kuti mbi ngjyrën e saj.",
     "goal.home": "Çojini këlyshët në det.",
