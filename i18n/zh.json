@@ -44,6 +44,7 @@
     "tile.GATE": "门",
     "ui.play": "开始游戏",
     "ui.language": "语言",
+    "ui.print": "打印卡片",
     "ui.journeys": "你们的旅程",
     "ui.continue": "继续",
     "ui.new_journey": "新旅程",

@@ -44,6 +44,7 @@
     "tile.GATE": "GATE",
     "ui.play": "Play",
     "ui.language": "Language",
+    "ui.print": "Print the tiles",
     "ui.journeys": "Your journeys",
     "ui.continue": "Continue",
     "ui.new_journey": "New journey",
