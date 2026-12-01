@@ -44,6 +44,7 @@
     "tile.GATE": "PORTAIL",
     "ui.play": "Jouer",
     "ui.language": "Langue",
+    "ui.print": "Imprimer les tuiles",
     "ui.journeys": "Vos voyages",
     "ui.continue": "Continuer",
     "ui.new_journey": "Nouveau voyage",

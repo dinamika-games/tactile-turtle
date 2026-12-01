@@ -26,6 +26,10 @@ import { showOn } from "./stage.ts";
 
 const SETTINGS = "tactile-turtle/settings";
 
+/** The page with the PDFs to print (the tiles in every language, the plates), made by the release workflow.
+ * An absolute address, so that it also works from the zip of the game and from the dev server. */
+const PRINT_PAGE = "https://dinamika-games.github.io/tactile-turtle/print/";
+
 interface Settings {
   readonly language?: string;
 }
@@ -143,10 +147,13 @@ export class App {
     const root = this.menu(
       `<h1>Tactile Turtle</h1>` +
         `<button data-action="play">${t("ui.play")}</button>` +
-        `<button class="secondary" data-action="language"><span>🌐 ${escape(LANGUAGES.find((l) => l.code === language())?.name ?? "")}</span></button>`,
+        `<button class="secondary" data-action="language"><span>🌐 ${escape(LANGUAGES.find((l) => l.code === language())?.name ?? "")}</span></button>` +
+        `<button class="secondary" data-action="print"><span>🖨 ${t("ui.print")}</span></button>`,
     );
     root.querySelector<HTMLButtonElement>("[data-action=play]")!.onclick = () => this.go({ name: "journeys" });
     root.querySelector<HTMLButtonElement>("[data-action=language]")!.onclick = () => this.go({ name: "language" });
+    // The tiles and the plates to print, on their own page (in a new tab, so the game stays open).
+    root.querySelector<HTMLButtonElement>("[data-action=print]")!.onclick = () => window.open(PRINT_PAGE, "_blank", "noopener");
   }
 
   chooseLanguage(): void {
