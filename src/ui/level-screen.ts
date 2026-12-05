@@ -107,10 +107,21 @@ export async function openLevel(level: Level, context: LevelContext): Promise<vo
   // What stays on the stage between scans: the board, or the last run that
   // failed (at its end), until the children show the next program.
   let resting = board;
+  // The scanner calls back several times a second. Drawing the picture anew
+  // each time would restart its clock, and the life on the island (the gull's
+  // shadow, the fish) would be stuck, twitching where it begins.
+  let shown: { picture: string; svg: SVGSVGElement } | null = null;
   const showResting = (picture: string) => {
+    const current = stage.querySelector<SVGSVGElement>(":scope > svg");
+    if (shown !== null && shown.picture === picture && shown.svg === current) return;
+    const time = current?.getCurrentTime() ?? 0;
     showOn(stage, picture);
-    // A failed run is shown again at its end, not played from the start.
-    if (resting !== board) stage.querySelector<SVGSVGElement>(":scope > svg")?.setCurrentTime(1e6);
+    const svg = stage.querySelector<SVGSVGElement>(":scope > svg");
+    if (svg === null) return;
+    shown = { picture, svg };
+    // The clock goes on where it was; a failed run is shown again at its end,
+    // not played from the start.
+    svg.setCurrentTime(resting !== board ? Math.max(time, 1e6) : time);
   };
   showOn(stage, board);
   overlay.innerHTML =
