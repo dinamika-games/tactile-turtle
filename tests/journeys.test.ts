@@ -1,6 +1,6 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { defaultName, isOpen, isWorldOpen, JourneyStore, levelExists, nextLevel, score, starsIn, type KeyValueStore } from "../src/ui/journeys.ts";
+import { defaultName, isOpen, isWorldOpen, JourneyStore, levelExists, nextLevel, pointsShown, score, starsIn, type KeyValueStore } from "../src/ui/journeys.ts";
 
 function memory(): KeyValueStore {
   const map = new Map<string, string>();
@@ -74,5 +74,23 @@ describe("journeys", () => {
 
   it("are named with the date and time by default", () => {
     expect(defaultName(new Date(2026, 10, 25, 9, 5))).toBe("2026-11-25 09:05");
+  });
+});
+
+describe("?no-points", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("hides the points and the stars", () => {
+    vi.stubGlobal("location", { search: "?no-points" });
+    expect(pointsShown()).toBe(false);
+    vi.stubGlobal("location", { search: "?unlock&no-points" });
+    expect(pointsShown()).toBe(false);
+  });
+
+  it("shows them otherwise", () => {
+    vi.stubGlobal("location", { search: "" });
+    expect(pointsShown()).toBe(true);
+    vi.stubGlobal("location", { search: "?unlock" });
+    expect(pointsShown()).toBe(true);
   });
 });

@@ -17,7 +17,7 @@ import type { RunError } from "../world/run.ts";
 import { dayWorld } from "../world/world.ts";
 import type { CameraScanner } from "./camera.ts";
 import { backArrow, nextArrow, t, tileWord } from "./i18n.ts";
-import type { LevelResult } from "./journeys.ts";
+import { pointsShown, type LevelResult } from "./journeys.ts";
 import { showOn } from "./stage.ts";
 
 export interface LevelContext {
@@ -198,7 +198,8 @@ export async function openLevel(level: Level, context: LevelContext): Promise<vo
     await new Promise((resolve) => setTimeout(resolve, (played.frames.length + 3) * stepMs));
     if (played.won) {
       const result = context.onWin((performance.now() - started) / 1000);
-      showReward(result);
+      // ?no-points: only "Well done", without the stars and the points.
+      showReward(pointsShown() ? result : null);
     } else {
       // The failed run stays on the screen until the next program is shown.
       resting = animation;

@@ -121,6 +121,14 @@ export function parSeconds(levelId: number): number {
 }
 
 /**
+ * ?no-points turns the points and the stars off everywhere: some children
+ * chase them too hard. The results are still kept, so the levels open as before.
+ */
+export function pointsShown(): boolean {
+  return typeof location === "undefined" || !new URLSearchParams(location.search).has("no-points");
+}
+
+/**
  * Points and stars (DESIGN.md, section 4): within the par time 300 points and
  * three stars; then down to 100 points at three times the par, in a straight
  * line; two stars up to twice the par.

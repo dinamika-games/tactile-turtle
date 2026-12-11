@@ -242,7 +242,7 @@ Measured with the virtual webcam (section 13), which renders a 65° webcam with 
 
 Every screen is a step in the browser's history: Back (the button, the browser's, Esc, or a swipe on a tablet) goes to the previous screen; 🏠 leads to the start from the worlds, the levels and the reward. Buttons are large for tablets, and lift under the mouse where there is one. Everything is fitted to the screen (tested on emulated tablets in both orientations).
 
-**The demo** (`?demo`, not linked from the game) plays imaginary plates without a camera; **`?unlock`** opens every level for trying the game.
+**The demo** (`?demo`, not linked from the game) plays imaginary plates without a camera; **`?unlock`** opens every level for trying the game. **`?no-points`** hides the points and the stars everywhere (for children who chase them too hard); the levels still open as they are solved, and a solved level shows a ✓.
 
 ## 7. The 100 levels (`data/levels.json`)
 
