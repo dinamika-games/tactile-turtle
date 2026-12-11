@@ -4,6 +4,8 @@
 
 > **▶ Play: <https://dinamika-games.github.io/tactile-turtle/>**
 >
+> **▶ Play without points and stars: <https://dinamika-games.github.io/tactile-turtle/?no-points>** (for children who chase the points too hard)
+>
 > Open it in a browser with a webcam (an iPad, or any laptop) and allow the camera. Nothing to install.
 >
 > **🖨 Tiles to print: <https://dinamika-games.github.io/tactile-turtle/print/>** (every language, the plates; also attached to every [release](https://github.com/dinamika-games/tactile-turtle/releases))

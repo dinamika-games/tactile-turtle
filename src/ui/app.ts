@@ -17,6 +17,7 @@ import {
   JourneyStore,
   levelExists,
   nextLevel,
+  pointsShown,
   starsIn,
   totalPoints,
   type Journey,
@@ -182,7 +183,8 @@ export class App {
         (journey, i) =>
           `<div class="row"><button class="${i === 0 ? "" : "secondary"} journey" data-id="${journey.id}">` +
           `<span class="name">${i === 0 ? `${t("ui.continue")}: ` : ""}${escape(journey.name)}</span>` +
-          `<span class="meta">${t("ui.points", { n: totalPoints(journey) })}</span></button>` +
+          (pointsShown() ? `<span class="meta">${t("ui.points", { n: totalPoints(journey) })}</span>` : "") +
+          `</button>` +
           `<button class="small danger" data-delete="${journey.id}" title="${t("ui.delete")}">🗑 ${t("ui.delete")}</button></div>`,
       )
       .join("");
@@ -238,7 +240,7 @@ export class App {
             return (
               `<button class="${open ? "" : "locked"}" data-world="${world}" ${open ? "" : "disabled"}>` +
               `<span class="number">${t("ui.world", { n: world })}</span><span class="name">${t(`world.${world}`)}</span>` +
-              `<span class="meta">${open ? stars(starsIn(journey, world), 30) : "🔒 " + t("ui.locked")}</span></button>`
+              `<span class="meta">${!open ? "🔒 " + t("ui.locked") : pointsShown() ? stars(starsIn(journey, world), 30) : ""}</span></button>`
             );
           })
           .join("") +
@@ -263,9 +265,13 @@ export class App {
             const result = journey.results[String(level.id)];
             const meta = !open
               ? "🔒"
-              : result !== undefined
-                ? "★".repeat(result.stars) + "☆".repeat(3 - result.stars)
-                : "☆☆☆";
+              : !pointsShown()
+                ? result !== undefined
+                  ? "✓"
+                  : ""
+                : result !== undefined
+                  ? "★".repeat(result.stars) + "☆".repeat(3 - result.stars)
+                  : "☆☆☆";
             return (
               `<button class="${open ? "" : "locked"}" data-level="${level.id}" ${open ? "" : "disabled"}>` +
               `<span class="number">${level.id}</span><span class="name">${escape(t(`level.${level.id}`))}</span><span class="meta">${meta}</span></button>`
